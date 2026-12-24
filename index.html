@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RespiQCM — Réviser la pathologie respiratoire</title>
+  <meta name="description" content="RespiQCM : révisez la pathologie respiratoire avec des QCM corrigés et expliqués, cours par cours, sur ordinateur ou mobile.">
+  <meta name="theme-color" content="#f4f8fd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231667e6'/%3E%3Cpath d='M32 12v19M32 25c-3-3-7-4-11-3-7 2-11 9-11 18 0 7 3 11 8 11 5 0 8-4 8-10V25m6 0c3-3 7-4 11-3 7 2 11 9 11 18 0 7-3 11-8 11-5 0-8-4-8-10V25' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('respiqcm:theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Aller au contenu principal</a>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="RespiQCM — Retour à l'accueil">
+        <span class="brand-mark" data-icon="lungs"></span>
+        <span class="brand-text">
+          <span class="brand-name">Respi<span>QCM</span></span>
+          <span class="brand-tag">Pathologie respiratoire</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link" href="#/" data-home-section="cours">Cours</a>
+        <a class="nav-link" href="#/" data-home-section="methode">Méthode</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Activer le mode sombre">
+          <span class="theme-icon icon-moon" data-icon="moon"></span>
+          <span class="theme-icon icon-sun" data-icon="sun"></span>
+          <span class="theme-label" id="themeLabel">Mode sombre</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- ===================== ACCUEIL ===================== -->
+    <section id="homeView" class="view" aria-label="Accueil">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Module de pathologie respiratoire · 3ᵉ année</p>
+            <h1>Révisez la pneumologie, <span class="text-gradient">QCM après QCM.</span></h1>
+            <p class="hero-lead">
+              Tous vos cours de pathologie respiratoire réunis dans un entraînement clair et interactif :
+              répondez, validez, comprenez chaque piège et progressez à votre rythme.
+            </p>
+            <div class="hero-actions">
+              <a href="#cours" class="btn btn-primary btn-lg" id="heroStartBtn"><span data-icon="play"></span>Explorer les cours</a>
+              <a href="#/" class="btn btn-outline btn-lg" id="heroResumeBtn" hidden><span data-icon="rotate"></span>Reprendre ma révision</a>
+            </div>
+            <dl class="hero-stats" aria-label="Chiffres clés">
+              <div><dt>Cours</dt><dd id="statCours">20</dd></div>
+              <div><dt>QCM disponibles</dt><dd id="statQcm">—</dd></div>
+              <div><dt>Thèmes</dt><dd id="statThemes">—</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-panel">
+              <div class="hero-lungs"><span data-icon="lungs"></span></div>
+              <svg class="hero-pulse" viewBox="0 0 420 70" preserveAspectRatio="none">
+                <path d="M0 38h96l13-16 17 30 19-44 18 54 16-40 13 16h218"/>
+              </svg>
+            </div>
+            <div class="float-card float-card-a">
+              <span class="float-icon success" data-icon="check"></span>
+              <div><strong>Correction immédiate</strong><small>Bonnes réponses et pièges expliqués</small></div>
+            </div>
+            <div class="float-card float-card-b">
+              <div class="float-card-head"><span>Progression</span><strong>5 / 30</strong></div>
+              <div class="mini-bar"><span style="width:17%"></span></div>
+            </div>
+            <div class="float-card float-card-c">
+              <span class="float-icon" data-icon="bookOpen"></span>
+              <strong>Mode révision</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Bandeau reprendre -->
+        <section id="resumeBanner" class="resume-banner" aria-label="Reprendre la révision" hidden>
+          <span class="resume-icon" data-icon="history"></span>
+          <div class="resume-copy">
+            <span>Reprendre où vous en étiez</span>
+            <strong id="resumeTitle"></strong>
+          </div>
+          <div class="resume-progress">
+            <div class="mini-bar"><span id="resumeBar"></span></div>
+            <small id="resumeMeta"></small>
+          </div>
+          <a href="#/" class="btn btn-primary btn-sm" id="resumeLink"><span data-icon="arrowRight"></span>Reprendre</a>
+        </section>
+
+        <!-- Bibliothèque de cours -->
+        <section id="cours" class="section courses-section" aria-labelledby="coursesTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Bibliothèque</p>
+              <h2 id="coursesTitle">Choisissez votre cours</h2>
+              <p>Chaque série est indépendante : 30 QCM par cours, corrigés et expliqués dans l'esprit de votre professeure.</p>
+            </div>
+            <span class="course-count" id="courseCount" aria-live="polite"></span>
+          </div>
+
+          <div class="courses-toolbar">
+            <div class="search-box">
+              <span class="search-icon" data-icon="search"></span>
+              <input type="search" id="courseSearch" placeholder="Rechercher un cours, un thème, un mot-clé…" autocomplete="off" aria-label="Rechercher un cours">
+              <button type="button" class="clear-search" id="clearSearch" aria-label="Effacer la recherche" hidden><span data-icon="x"></span></button>
+            </div>
+            <div class="filter-chips" id="themeFilters" role="group" aria-label="Filtrer les cours par thème"></div>
+          </div>
+
+          <div class="course-grid" id="courseGrid"></div>
+
+          <div class="empty-state" id="coursesEmpty" hidden>
+            <span class="empty-icon" data-icon="search"></span>
+            <h3>Aucun cours ne correspond à votre recherche</h3>
+            <p>Essayez un autre mot-clé ou réinitialisez les filtres pour afficher les 20 cours.</p>
+            <button type="button" class="btn btn-outline" id="resetFiltersBtn">Réinitialiser les filtres</button>
+          </div>
+        </section>
+
+        <!-- Méthode -->
+        <section id="methode" class="section method-section" aria-labelledby="methodTitle">
+          <div class="section-head section-head--center">
+            <div>
+              <p class="section-kicker">Comment ça marche</p>
+              <h2 id="methodTitle">Trois temps, une révision efficace</h2>
+              <p>Un rythme simple pour ancrer les réflexes diagnostiques et thérapeutiques attendus à l'examen.</p>
+            </div>
+          </div>
+          <div class="method-grid">
+            <article class="method-card">
+              <span class="method-step">01</span>
+              <span class="method-icon" data-icon="bookOpen"></span>
+              <h3>Choisissez un cours</h3>
+              <p>Accédez directement aux 30 QCM du chapitre voulu, sans mélange entre les disciplines.</p>
+            </article>
+            <article class="method-card">
+              <span class="method-step">02</span>
+              <span class="method-icon" data-icon="checkSquare"></span>
+              <h3>Répondez à votre rythme</h3>
+              <p>Choix unique ou multiple : sélectionnez vos réponses puis validez pour découvrir la correction.</p>
+            </article>
+            <article class="method-card">
+              <span class="method-step">03</span>
+              <span class="method-icon" data-icon="lightbulb"></span>
+              <h3>Analysez chaque piège</h3>
+              <p>Chaque question est accompagnée d'une explication médicale et, quand il existe, du piège à éviter.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ ===================== -->
+    <section id="quizView" class="view" hidden aria-labelledby="quizCourseTitle">
+      <div class="container quiz-container">
+        <div class="quiz-topbar">
+          <a href="#/" class="back-link"><span data-icon="arrowLeft"></span>Retour aux cours</a>
+          <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="#/">Cours</a><span aria-hidden="true">/</span><span id="breadcrumbCourse">…</span>
+          </nav>
+        </div>
+
+        <header class="quiz-header">
+          <div class="quiz-course">
+            <div class="quiz-course-icon" id="quizCourseIcon"></div>
+            <div class="quiz-course-copy">
+              <div class="quiz-course-meta">
+                <span class="badge badge-theme" id="quizCourseTheme"></span>
+                <span id="quizCourseCount"></span>
+              </div>
+              <h1 id="quizCourseTitle"></h1>
+              <p id="quizCourseDesc"></p>
+            </div>
+          </div>
+
+          <div class="revision-box" id="revisionBox">
+            <div class="revision-copy">
+              <span class="revision-title"><span data-icon="bookOpen"></span>Mode révision</span>
+              <small>Toutes les corrections s'affichent</small>
+            </div>
+            <label class="switch" title="Afficher directement toutes les corrections">
+              <span class="sr-only">Activer le mode révision</span>
+              <input type="checkbox" id="revisionToggle">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </header>
+
+        <!-- Série non encore disponible -->
+        <div class="empty-card" id="quizEmpty" hidden>
+          <span class="empty-big-icon" id="emptyIcon"></span>
+          <p class="section-kicker">Série en préparation</p>
+          <h2 id="emptyTitle">Ce cours arrive bientôt</h2>
+          <p id="emptyText">Les 30 QCM de ce cours ne sont pas encore intégrés. Les séries sont ajoutées progressivement, cours par cours.</p>
+          <a href="#/" class="btn btn-primary"><span data-icon="arrowLeft"></span>Retour aux cours</a>
+        </div>
+
+        <!-- Progression -->
+        <div class="progress-card" id="quizProgressPanel">
+          <div class="progress-main">
+            <div class="progress-top">
+              <span class="progress-title" id="progressText">0 / 0 question validée</span>
+              <span class="progress-percent" id="progressPercent">0 %</span>
+            </div>
+            <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progression dans la série">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+          <div class="score-box">
+            <span class="score-label" id="scoreLabel">Score en cours</span>
+            <strong id="scoreValue">0 / 0</strong>
+            <small id="scoreDetail">Aucune question validée</small>
+          </div>
+        </div>
+
+        <!-- Question + navigation -->
+        <div class="quiz-layout" id="quizLayout">
+          <section class="question-panel" id="questionPanel" aria-label="Question en cours"></section>
+
+          <aside class="quiz-side" aria-label="Navigation et actions">
+            <div class="side-card palette-card">
+              <div class="side-card-head">
+                <h2>Questions</h2>
+                <span id="paletteCount">0 / 0</span>
+              </div>
+              <div class="palette" id="palette"></div>
+              <div class="palette-legend">
+                <span><i class="legend-dot legend-current"></i>En cours</span>
+                <span><i class="legend-dot legend-correct"></i>Juste</span>
+                <span><i class="legend-dot legend-wrong"></i>À revoir</span>
+                <span><i class="legend-dot legend-todo"></i>À faire</span>
+              </div>
+            </div>
+
+            <div class="side-card tip-card">
+              <span class="tip-icon" data-icon="lightbulb"></span>
+              <div>
+                <strong>Astuce de révision</strong>
+                <p>Validez chaque question pour révéler l'explication et le piège associé. Votre progression est enregistrée automatiquement.</p>
+              </div>
+            </div>
+
+            <div class="side-actions">
+              <button type="button" class="btn btn-outline btn-block" id="sidebarResetBtn"><span data-icon="rotate"></span>Recommencer la série</button>
+              <a href="#/" class="btn btn-soft btn-block"><span data-icon="arrowLeft"></span>Retour aux cours</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bilan de fin de série -->
+        <section class="results-panel" id="resultsPanel" aria-labelledby="resultsTitle" hidden></section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--footer" href="#/" aria-label="RespiQCM — Accueil">
+        <span class="brand-mark" data-icon="lungs"></span>
+        <span class="brand-text"><span class="brand-name">Respi<span>QCM</span></span></span>
+      </a>
+      <p>Outil pédagogique de révision — Pathologie respiratoire, 3ᵉ année de médecine.</p>
+      <p class="footer-note">Les QCM sont rédigés à partir des cours et ne remplacent pas leur lecture.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== BOÎTE DE DIALOGUE ===================== -->
+  <dialog id="resetDialog" class="modal" aria-labelledby="resetTitle">
+    <form method="dialog" class="modal-card">
+      <span class="modal-icon" data-icon="rotate"></span>
+      <h2 id="resetTitle">Recommencer cette série ?</h2>
+      <p>Vos réponses et votre score pour <strong id="resetCourseName">ce cours</strong> seront effacés. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn btn-outline">Annuler</button>
+        <button type="submit" value="confirm" class="btn btn-danger">Effacer et recommencer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
